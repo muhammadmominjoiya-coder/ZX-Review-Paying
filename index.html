@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZX CREATIONS | PROFESSIONAL TERMINAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Rajdhani', sans-serif; background-color: #05010d; color: white; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 2px solid rgba(255, 255, 255, 0.1); }
+        .gaming-gradient { background: linear-gradient(135deg, #bc13fe 0%, #7a11f7 100%); }
+        .hidden { display: none; }
+        .bg-main { background: linear-gradient(rgba(5,1,13,0.85), rgba(5,1,13,0.95)), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070'); background-size: cover; background-attachment: fixed; }
+        .terminal-glow { border: 2px solid #bc13fe; box-shadow: 0 0 25px rgba(188, 19, 254, 0.4); }
+        .star-active { color: #facc15 !important; text-shadow: 0 0 10px #facc15; }
+        input, button, p, h1, h2, h3, h4 { letter-spacing: 1px; }
+        .mission-card { transition: all 0.3s ease; border-left: 5px solid transparent; }
+        .mission-card:hover { border-left: 5px solid #bc13fe; background: rgba(188, 19, 254, 0.1); }
+    </style>
+</head>
+<body class="bg-main" onload="checkSession()">
+
+    <div id="page-landing" class="min-h-screen flex flex-col items-center p-6">
+        <div class="w-full flex justify-between items-center max-w-6xl mb-12">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-gamepad text-5xl text-purple-500"></i>
+                <span class="font-bold text-3xl uppercase italic tracking-tighter">ZX CREATIONS</span>
+            </div>
+            <button onclick="openAuth('login')" class="glass px-8 py-3 rounded-full font-bold uppercase text-sm border-purple-500 hover:bg-purple-600 transition-all">Login</button>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center text-center max-w-4xl">
+            <h1 class="text-7xl md:text-9xl font-bold mb-8 uppercase italic" style="text-shadow: 0 0 30px #bc13fe;">ZX PAYER</h1>
+            <button onclick="smartGetStarted()" class="gaming-gradient px-16 py-6 rounded-full font-bold text-2xl shadow-2xl hover:scale-110 transition-all mb-12 uppercase tracking-widest">Get Started</button>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full mb-12">
+                <div class="glass p-8 rounded-[40px] flex items-center gap-6">
+                    <i class="fas fa-users text-5xl text-blue-400"></i>
+                    <div class="text-left"><h4 class="text-4xl font-bold">25K+</h4><p class="text-sm text-gray-400 font-bold uppercase">Daily Users</p></div>
+                </div>
+                <div class="glass p-8 rounded-[40px] flex items-center gap-6">
+                    <i class="fas fa-wallet text-5xl text-green-400"></i>
+                    <div class="text-left"><h4 class="text-4xl font-bold">$500K+</h4><p class="text-sm text-gray-400 font-bold uppercase">Total Withdrawals</p></div>
+                </div>
+            </div>
+
+            <div class="glass p-10 rounded-[50px] text-left mb-20 border-purple-500/20">
+                <h2 class="text-3xl font-bold text-purple-400 mb-4 uppercase italic underline decoration-purple-500">History Since 2011</h2>
+                <p class="text-lg text-gray-300 leading-relaxed font-semibold">ZX Creations has been the king of simulation since 2011. We build elite game engines, and ZX Payer is our way to pay our testers. Your feedback makes us better, and we pay you for it.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-auth" class="hidden min-h-screen flex items-center justify-center p-6">
+        <div class="glass p-10 rounded-[50px] w-full max-w-lg border-purple-500/40 text-center terminal-glow">
+            <h2 id="auth-title" class="text-4xl font-bold text-yellow-400 mb-10 uppercase italic">Signup</h2>
+            <div class="space-y-6 text-left">
+                <div id="name-fields" class="grid grid-cols-2 gap-4">
+                    <input type="text" id="fname" placeholder="First Name" class="w-full bg-white/5 border-2 border-white/10 p-5 rounded-2xl text-xl text-white outline-none focus:border-purple-500 font-bold">
+                    <input type="text" id="lname" placeholder="Last Name" class="w-full bg-white/5 border-2 border-white/10 p-5 rounded-2xl text-xl text-white outline-none focus:border-purple-500 font-bold">
+                </div>
+                <input type="email" id="u-email" placeholder="Gmail Address" class="w-full bg-white/5 border-2 border-white/10 p-5 rounded-2xl text-xl text-white outline-none focus:border-purple-500 font-bold">
+                <input type="password" id="u-pass" placeholder="Password" class="w-full bg-white/5 border-2 border-white/10 p-5 rounded-2xl text-xl text-white outline-none focus:border-purple-500 font-bold">
+                <button onclick="handleAuth()" id="auth-btn" class="gaming-gradient w-full py-5 rounded-2xl font-bold text-2xl uppercase shadow-xl hover:brightness-125">Proceed</button>
+                <button onclick="toggleAuthMode()" id="auth-switch-btn" class="w-full text-sm text-purple-400 font-bold uppercase mt-4">Already have account? Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-dash" class="hidden min-h-screen flex flex-col">
+        <div class="p-6 flex justify-between items-center glass border-b-2 border-purple-500/20 sticky top-0 z-[100]">
+            <button onclick="toggleSidebar()" class="text-4xl text-purple-500"><i class="fas fa-bars"></i></button>
+            <h1 class="font-bold text-white tracking-[0.3em] uppercase text-sm">ZX TERMINAL <span class="text-green-500 ml-2">● LIVE</span></h1>
+            <span class="text-yellow-400 font-bold text-2xl">$<span id="bal-top">0.00</span></span>
+        </div>
+
+        <div id="sidebar" class="fixed inset-y-0 left-[-350px] w-80 h-full bg-[#080214] z-[200] transition-all duration-300 border-r-2 border-purple-500/30 p-10 space-y-8">
+            <div class="flex flex-col items-center mb-10">
+                <div class="w-24 h-24 gaming-gradient rounded-full flex items-center justify-center text-5xl font-bold border-4 border-white/20 mb-4 shadow-2xl" id="sidebar-icon">?</div>
+                <p class="text-xl font-bold uppercase text-purple-400" id="sidebar-name">User</p>
+            </div>
+            <nav class="space-y-4">
+                <button onclick="tab('sec-home')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-home mr-4"></i> Home</button>
+                <button onclick="tab('sec-games')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-gamepad mr-4"></i> Missions</button>
+                <button onclick="tab('sec-payout')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-money-bill-wave mr-4"></i> Payout</button>
+                <button onclick="tab('sec-ranks')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-trophy mr-4"></i> Leaderboard</button>
+                <button onclick="tab('sec-refer')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-share-alt mr-4"></i> Referral</button>
+                <button onclick="tab('sec-earn-guide')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-question-circle mr-4"></i> How To Earn</button>
+                <button onclick="tab('sec-contact')" class="block w-full text-left text-gray-300 font-bold uppercase text-lg hover:text-purple-500"><i class="fas fa-envelope mr-4"></i> Contact Us</button>
+                <button onclick="logout()" class="block w-full text-left text-red-500 mt-16 font-bold uppercase text-lg"><i class="fas fa-power-off mr-4"></i> Logout</button>
+            </nav>
+        </div>
+
+        <div class="flex-1 p-8 pb-32 overflow-y-auto">
+            <div id="sec-home" class="tab-content space-y-8">
+                <div class="glass p-8 rounded-[40px] flex items-center gap-6 border-l-8 border-purple-600">
+                    <div class="w-20 h-20 gaming-gradient rounded-full flex items-center justify-center text-4xl font-bold" id="home-profile-icon">?</div>
+                    <div><p class="text-sm text-gray-400 font-bold uppercase">Welcome Back Gamer,</p><h4 class="text-3xl font-bold uppercase italic" id="home-user-name">Gamer</h4></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass p-8 rounded-[40px] text-center border-b-4 border-yellow-500">
+                        <p class="text-sm text-gray-400 uppercase font-bold mb-2">Total Earning</p>
+                        <h3 class="text-5xl font-bold text-yellow-400">$<span id="bal-main">0.00</span></h3>
+                    </div>
+                    <div class="glass p-8 rounded-[40px] text-center border-b-4 border-blue-500">
+                        <p class="text-sm text-gray-400 uppercase font-bold mb-2">Total Reviews</p>
+                        <h3 class="text-5xl font-bold text-white"><span id="review-count">0</span></h3>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-[40px] border-2 border-white/5">
+                    <h4 class="text-xl font-bold text-purple-500 uppercase italic mb-4"><i class="fas fa-lightbulb mr-2"></i> Professional Gamer Tips</h4>
+                    <div class="space-y-4 text-gray-300 font-bold text-sm uppercase">
+                        <p class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Use your real Gmail associated with Google Play Store.</p>
+                        <p class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Never delete the game before the review is verified.</p>
+                        <p class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Upload all 6 screenshots clearly for instant $5 payment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-games" class="tab-content hidden space-y-6">
+                <h2 class="text-3xl font-bold uppercase italic text-purple-500">Active Missions</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <div onclick="openMission('FPS Gun Shooting', 'https://play.google.com/store/apps/details?id=com.zxc.fps.gun.games.gun.shooting.games')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">FPS</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">FPS Gun Strike</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                    <div onclick="openMission('Van Driving Sim', 'https://play.google.com/store/apps/details?id=com.zxc.van.simulator.van.driving.van.games')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">VAN</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">Van Simulator</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                    <div onclick="openMission('Police Car Chase', 'https://play.google.com/store/apps/details?id=com.zxc.police.car.chase.cop.game')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">COP</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">Police Chase</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                    <div onclick="openMission('Offroad Bus Sim', 'https://play.google.com/store/apps/details?id=com.zxc.offroad.bus.game.bus.simulator')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">BUS</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">Offroad Bus</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                    <div onclick="openMission('School Driving', 'https://play.google.com/store/apps/details?id=com.zxc.school.car.driving.simulator.games')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">CAR</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">School Driving</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                    <div onclick="openMission('Car Parking School', 'https://play.google.com/store/apps/details?id=com.zxc.car.driving.school.simulator.car.parking')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">PRK</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">Car Parking</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                    <div onclick="openMission('City Bus Driving', 'https://play.google.com/store/apps/details?id=com.zxc.city.bus.driving.game.bus.simulator.game')" class="mission-card glass p-6 rounded-[30px] flex items-center gap-6 cursor-pointer">
+                        <div class="w-16 h-16 gaming-gradient rounded-2xl flex items-center justify-center font-bold text-xl uppercase">CITY</div>
+                        <div class="flex-1"><h4 class="text-xl font-bold uppercase">City Bus Sim</h4><p class="text-sm text-purple-400 font-bold">$5.00 REWARD</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-mission-detail" class="tab-content hidden space-y-8 text-center max-w-2xl mx-auto">
+                <button onclick="tab('sec-games')" class="text-gray-400 font-bold uppercase text-lg"><i class="fas fa-arrow-left"></i> Back To List</button>
+                <div class="glass p-10 rounded-[50px] border-purple-500/40 space-y-8">
+                    <h2 id="m-title" class="text-4xl font-bold uppercase italic text-white tracking-widest">Game Name</h2>
+                    <a id="m-link" href="#" target="_blank" class="block gaming-gradient py-6 rounded-3xl font-bold text-2xl uppercase shadow-2xl">Go To Play Store</a>
+                    <div class="text-left bg-white/5 p-6 rounded-3xl border border-white/10">
+                        <p class="text-sm text-gray-300 font-bold uppercase leading-relaxed">Instructions: Play 5 Levels, give 5-star rating, write a detailed review. Upload 6 screenshots as proof (Gameplay + Review).</p>
+                    </div>
+                    <div class="flex justify-center gap-4 text-4xl text-gray-700">
+                        <i class="fas fa-star cursor-pointer rating-star" onclick="setRating(1)"></i>
+                        <i class="fas fa-star cursor-pointer rating-star" onclick="setRating(2)"></i>
+                        <i class="fas fa-star cursor-pointer rating-star" onclick="setRating(3)"></i>
+                        <i class="fas fa-star cursor-pointer rating-star" onclick="setRating(4)"></i>
+                        <i class="fas fa-star cursor-pointer rating-star" onclick="setRating(5)"></i>
+                    </div>
+                    <textarea id="m-review-text" placeholder="Write your review here..." class="w-full bg-white/5 border-2 border-white/10 p-6 rounded-3xl h-40 text-white text-lg outline-none focus:border-purple-500 font-bold"></textarea>
+                    <div>
+                        <p class="text-sm text-purple-400 font-bold uppercase mb-4">Upload 6 Screenshots (Required)</p>
+                        <input type="file" id="ss-input" multiple class="block mx-auto text-lg font-bold">
+                    </div>
+                    <button onclick="claimReward()" class="w-full bg-white text-black py-6 rounded-3xl font-bold text-2xl uppercase shadow-2xl hover:bg-purple-600 hover:text-white transition-all">Submit For Review</button>
+                </div>
+            </div>
+
+            <div id="sec-refer" class="tab-content hidden text-center space-y-8">
+                <h2 class="text-4xl font-bold text-yellow-400 uppercase italic">Referral Program</h2>
+                <div class="glass p-10 rounded-[50px] border-purple-500/30 space-y-6">
+                    <p class="text-lg font-bold text-gray-400 uppercase tracking-widest">Your Unique Referral Link</p>
+                    <input id="ref-link" type="text" readonly class="w-full bg-white/5 p-6 rounded-3xl text-xl text-purple-400 font-bold border-2 border-white/10 text-center" value="https://muhammadmominjoiya-coder.github.io/zx-payer/">
+                    <button onclick="copyRef()" class="gaming-gradient w-full py-6 rounded-3xl font-bold text-2xl uppercase shadow-2xl">Copy My Link</button>
+                    <p class="text-sm text-green-500 font-bold uppercase">Earn $10.00 for every active gamer you invite!</p>
+                </div>
+            </div>
+
+            <div id="sec-contact" class="tab-content hidden text-center space-y-8">
+                <h2 class="text-4xl font-bold text-purple-500 uppercase italic">Contact Us</h2>
+                <div class="glass p-10 rounded-[50px] space-y-6">
+                    <input type="text" placeholder="Subject" class="w-full bg-white/5 border-2 border-white/10 p-6 rounded-3xl text-white outline-none font-bold">
+                    <textarea id="con-msg" placeholder="Describe your issue..." class="w-full bg-white/5 border-2 border-white/10 p-6 rounded-3xl h-48 text-white outline-none font-bold text-xl"></textarea>
+                    <button onclick="submitContact()" class="gaming-gradient w-full py-6 rounded-3xl font-bold text-2xl uppercase shadow-2xl">Send Message</button>
+                </div>
+            </div>
+            
+            <div id="sec-payout" class="tab-content hidden space-y-8">
+                <h2 class="text-4xl font-bold text-yellow-400 uppercase italic text-center">Withdraw Funds</h2>
+                <div class="glass p-10 rounded-[50px] space-y-6 max-w-lg mx-auto border-2 border-yellow-500/30">
+                    <div class="flex justify-between text-xl font-bold uppercase"><span class="text-gray-400">Min Payout:</span><span class="text-yellow-400">$200.00</span></div>
+                    <select class="w-full bg-white/10 p-5 rounded-2xl font-bold text-white outline-none border-2 border-white/10">
+                        <option class="bg-[#05010d]">Binance (USDT)</option>
+                        <option class="bg-[#05010d]">PayPal</option>
+                        <option class="bg-[#05010d]">EasyPaisa</option>
+                    </select>
+                    <input type="text" placeholder="Wallet ID / Number" class="w-full bg-white/5 border-2 border-white/10 p-5 rounded-2xl text-white font-bold">
+                    <button onclick="alert('Insufficient Balance! Min $200 required.')" class="gaming-gradient w-full py-6 rounded-3xl font-bold text-2xl uppercase">Withdraw Now</button>
+                </div>
+            </div>
+
+            <div id="sec-earn-guide" class="tab-content hidden space-y-6">
+                <h2 class="text-3xl font-bold text-purple-500 uppercase italic">Step-By-Step Guide</h2>
+                <div class="space-y-4">
+                    <div class="glass p-8 rounded-[30px] border-l-8 border-green-500"><h4 class="text-2xl font-bold uppercase mb-2">1. Open Mission</h4><p class="text-lg text-gray-400 font-bold uppercase">Go to 'Missions' and select any of the 7 games.</p></div>
+                    <div class="glass p-8 rounded-[30px] border-l-8 border-blue-500"><h4 class="text-2xl font-bold uppercase mb-2">2. Rate 5 Stars</h4><p class="text-lg text-gray-400 font-bold uppercase">Install, play 5 levels, and give a 5-star review.</p></div>
+                    <div class="glass p-8 rounded-[30px] border-l-8 border-purple-500"><h4 class="text-2xl font-bold uppercase mb-2">3. Claim $5.00</h4><p class="text-lg text-gray-400 font-bold uppercase">Upload screenshots and get paid instantly in your vault.</p></div>
+                </div>
+            </div>
+
+            <div id="sec-ranks" class="tab-content hidden space-y-6">
+                <h2 class="text-3xl font-bold text-purple-500 uppercase italic text-center">Top Earners</h2>
+                <div class="glass p-6 rounded-[40px] font-bold text-xl uppercase overflow-x-auto">
+                    <table class="w-full text-left">
+                        <tr class="text-gray-500 border-b border-white/10"><th class="p-4">Rank</th><th class="p-4">User</th><th class="p-4">Earned</th></tr>
+                        <tr class="border-b border-white/5"> <td class="p-4">#1</td> <td class="p-4">Momin J.</td> <td class="p-4 text-yellow-400">$12,450</td> </tr>
+                        <tr class="border-b border-white/5"> <td class="p-4">#2</td> <td class="p-4">John Doe</td> <td class="p-4 text-yellow-400">$10,120</td> </tr>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let balance = 0; let reviews = 0; let currentRating = 0; let isLogin = false;
+
+        function checkSession() { if(localStorage.getItem('u_mail')) { isLogin = true; updateAuthUI(); } }
+        function smartGetStarted() { if(localStorage.getItem('u_mail')) { openAuth('login'); } else { openAuth('signup'); } }
+        function nav(id) { document.querySelectorAll('#page-landing, #page-auth, #page-dash').forEach(p => p.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+        function openAuth(m) { nav('page-auth'); isLogin = (m === 'login'); updateAuthUI(); }
+        function toggleAuthMode() { isLogin = !isLogin; updateAuthUI(); }
+        
+        function updateAuthUI() {
+            document.getElementById('auth-title').innerText = isLogin ? "Member Login" : "Create Account";
+            document.getElementById('name-fields').classList.toggle('hidden', isLogin);
+            document.getElementById('auth-switch-btn').innerText = isLogin ? "Don't have account? Signup" : "Already have account? Login";
+        }
+
+        function handleAuth() {
+            const email = document.getElementById('u-email').value;
+            const pass = document.getElementById('u-pass').value;
+            const name = document.getElementById('fname').value || "Gamer";
+            if (isLogin) {
+                if (email === localStorage.getItem('u_mail') && pass === localStorage.getItem('u_pass')) { enterDash(); } 
+                else { alert("INVALID CREDENTIALS!"); }
+            } else {
+                if (!email.includes('@gmail.com')) { alert("GMAIL ONLY!"); return; }
+                localStorage.setItem('u_mail', email); localStorage.setItem('u_pass', pass); localStorage.setItem('u_name', name);
+                enterDash();
+            }
+        }
+
+        function enterDash() {
+            const name = localStorage.getItem('u_name'); nav('page-dash');
+            document.getElementById('sidebar-name').innerText = name;
+            document.getElementById('home-user-name').innerText = name;
+            const initial = name.charAt(0).toUpperCase();
+            document.getElementById('sidebar-icon').innerText = initial;
+            document.getElementById('home-profile-icon').innerText = initial;
+            updateUI();
+        }
+
+        function toggleSidebar() { const sb = document.getElementById('sidebar'); sb.style.left = (sb.style.left === '0px') ? '-350px' : '0px'; }
+        function tab(id) { document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.getElementById('sidebar').style.left = '-350px'; }
+        
+        function openMission(title, link) { tab('sec-mission-detail'); document.getElementById('m-title').innerText = title; document.getElementById('m-link').href = link; setRating(0); }
+        function setRating(r) { currentRating = r; document.querySelectorAll('.rating-star').forEach((s, i) => s.classList.toggle('star-active', i < r)); }
+        
+        function claimReward() {
+            if (currentRating < 5 || document.getElementById('ss-input').files.length < 6) { alert("ERROR: 5 Stars + 6 Screenshots Mandatory!"); return; }
+            balance += 5; reviews += 1; updateUI(); alert("MISSION SUCCESS! $5.00 Added."); tab('sec-home');
+        }
+
+        function updateUI() {
+            document.getElementById('bal-top').innerText = balance.toFixed(2);
+            document.getElementById('bal-main').innerText = balance.toFixed(2);
+            document.getElementById('review-count').innerText = reviews;
+        }
+
+        function copyRef() { const ref = document.getElementById('ref-link'); ref.select(); navigator.clipboard.writeText(ref.value); alert("Referral Link Copied!"); }
+        function submitContact() { alert("Message Sent to Support Team!"); tab('sec-home'); }
+        function logout() { nav('page-landing'); }
+    </script>
+</body>
+</html>
